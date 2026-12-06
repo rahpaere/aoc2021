@@ -232,6 +232,7 @@ istream& operator>>(istream& in, Burrow& b)
   b.spaces.at(idx('q')) = line.at(7);
   b.spaces.at(idx('s')) = line.at(9);
   in.ignore(numeric_limits<streamsize>::max(), '\n');
+  b.heuristic = heuristic(b);
   return in;
 }
 
@@ -259,6 +260,7 @@ int main()
     work.pop();
     if (seen.contains(b))
       continue;
+    cout << b << format("(heuristic {})\n", b.heuristic); // XXX
     seen.insert(b);
     if (finished(b)) {
       cout << b << endl;
